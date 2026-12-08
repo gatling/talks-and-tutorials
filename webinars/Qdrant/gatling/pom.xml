@@ -20,6 +20,7 @@
         <protobuf-maven-plugin.version>0.6.1</protobuf-maven-plugin.version>
         <protoc-gen-grpc-java.version>1.68.0</protoc-gen-grpc-java.version>
         <spotless.version>3.12.0</spotless.version>
+        <google-java-format.version>2.0.0</google-java-format.version>
         <os-maven-plugin.version>1.7.1</os-maven-plugin.version>
     </properties>
 
@@ -90,7 +91,9 @@
                 <version>${spotless.version}</version>
                 <configuration>
                     <java>
-                        <palantirJavaFormat/>
+                        <googleJavaFormat>
+                            <version>${google-java-format.version}</version>
+                        </googleJavaFormat>
                         <importOrder>
                             <order>java|javax,scala,io.gatling,,\#</order>
                         </importOrder>
