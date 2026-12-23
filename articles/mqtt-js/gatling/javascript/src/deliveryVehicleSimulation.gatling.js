@@ -15,7 +15,10 @@ export default simulation((setUp) => {
   const requestedProfile = getParameter("loadProfile", "ramp").toLowerCase();
   const supportedProfiles = new Set(["ramp", "spike", "steady", "soak", "smoke"]);
   const profileKey = supportedProfiles.has(requestedProfile) ? requestedProfile : "ramp";
-  const telemetryIntervalMs = Math.max(50, parseInt(getParameter("telemetryIntervalMs", "1000"), 10));
+  const telemetryIntervalMs = Math.max(
+    50,
+    parseInt(getParameter("telemetryIntervalMs", "1000"), 10)
+  );
 
   const profileCatalog = {
     ramp: {
@@ -46,10 +49,16 @@ export default simulation((setUp) => {
   };
 
   const defaultProfile = profileCatalog[profileKey];
-  const deviceCount = Math.max(1, parseInt(getParameter("deviceCount", defaultProfile.deviceCount.toString()), 10));
+  const deviceCount = Math.max(
+    1,
+    parseInt(getParameter("deviceCount", defaultProfile.deviceCount.toString()), 10)
+  );
   const telemetryDurationSeconds = Math.max(
     1,
-    parseInt(getParameter("telemetryDurationSeconds", defaultProfile.durationSeconds.toString()), 10)
+    parseInt(
+      getParameter("telemetryDurationSeconds", defaultProfile.durationSeconds.toString()),
+      10
+    )
   );
 
   const brokerHost = getParameter("brokerHost", "broker.hivemq.com");
@@ -59,7 +68,10 @@ export default simulation((setUp) => {
   const topicParameter = getParameter("topic", "");
   const uuidExpression = StringBody("#{randomUuid()}");
   const updateInterval = { amount: telemetryIntervalMs, unit: "milliseconds" };
-  const updateIterations = Math.max(1, Math.floor((telemetryDurationSeconds * 1000) / telemetryIntervalMs));
+  const updateIterations = Math.max(
+    1,
+    Math.floor((telemetryDurationSeconds * 1000) / telemetryIntervalMs)
+  );
   const baseLat = parseFloat(getParameter("baseLat", "37.7749"));
   const baseLng = parseFloat(getParameter("baseLng", "-122.4194"));
   const spawnRadius = parseFloat(getParameter("spawnRadius", "0.05"));
