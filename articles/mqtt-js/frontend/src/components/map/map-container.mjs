@@ -1,7 +1,6 @@
 import L from 'leaflet';
-import 'leaflet.markercluster';
+import { MarkerClusterGroup } from 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
-import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 
 function resolveBundledAsset(asset) {
@@ -35,7 +34,7 @@ export function createMapController({
     maxZoom: 19
   }).addTo(map);
 
-  const clusterGroup = L.markerClusterGroup({
+  const clusterGroup = new MarkerClusterGroup({
     chunkedLoading: true,
     chunkInterval: 200,
     disableClusteringAtZoom: 16,
